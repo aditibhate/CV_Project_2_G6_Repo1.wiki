@@ -76,4 +76,21 @@ Adaptation for Accessibility:
 Citation:
 Patel, S. G. M., & Suraj, K. C. *A Novel CNN-Based Approach for Intelligent Garbage Detection and Localization*. IEEE Xplore.
 
+***
+
+4.Author and Title of Paper:
+Jenil Kanani. “Image Recognition for Garbage Classification Based on Pixel Distribution Learning.” Department of Computing Science, University of Alberta, July 16, 2024.
+
+URL: https://arxiv.org/pdf/2409.03913
+
+Synopsis:
+This paper addresses the pressing issue of waste management by exploring computer vision techniques for automated garbage classification. Traditional manual sorting is accurate but inefficient and labor-intensive, so the author investigates how AI can improve the process. Historically, models like Support Vector Machines (SVMs) and convolutional neural networks (CNNs) have been used for this purpose. While CNNs show strong performance, they come with high computational costs and are sensitive to image variations such as color shifts and distortions. To overcome these limitations, the study proposes leveraging pixel distribution learning, a technique previously successful in background subtraction tasks.
+
+The research uses the Kaggle Garbage Classification dataset, consisting of images across six categories: cardboard, glass, paper, metal, trash, and plastic. The CNN architecture follows a VGGNet-inspired design, and three main experiments are conducted: training with original images, training with augmented images, and training with shuffled image patches (both 4×4 and 32×32 sizes). Results show that data augmentation improves generalization, but the most interesting finding is that small patch shuffling (4×4) enhances classification accuracy (up to 82.4%), while large patch shuffling (32×32) harms performance. This suggests that models trained with small-scale disruptions learn pixel distribution patterns more effectively, preserving key spatial information while still improving robustness.
+
+Use:
+For Project 2, this research provides a valuable methodological insight: preprocessing strategies such as small-scale patch shuffling and data augmentation can significantly boost model generalization. If our project involves image classification tasks—whether in robotics, environmental monitoring, or automated sorting systems—we could adopt similar approaches to reduce overfitting and make our models more robust against visual distortions.
+
+Additionally, the paper highlights how pixel distribution learning can reduce reliance on computationally expensive CNN architectures. This is especially useful if our project requires deploying models on resource-limited hardware, such as embedded systems or mobile robots. By incorporating these insights, we could design an efficient and resilient classification pipeline that balances accuracy with practical deployment constraints.
+
 
