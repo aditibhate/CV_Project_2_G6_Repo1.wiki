@@ -38,19 +38,17 @@ Even if we upgrade to YOLOv8 or beyond, several core ideas from this paper remai
 
 ***
 
-## 3. Author and Title
+3. Author and Title
 - **Authors:** Sanjana Patel G. M., Suraj K. C.  
 - **Title:** A Novel CNN-Based Approach for Intelligent Garbage Detection and Localization  
-- **URL:** [IEEE Xplore – A Novel CNN-Based Approach for Intelligent Garbage Detection and Localization](https://ieeexplore.ieee.org/document/XXXXXX)
+- **URL:** [IEEE Xplore – A Novel CNN-Based Approach for Intelligent Garbage Detection and Localization](https://ieeexplore.ieee.org/document/10074536)
 
----
-
-## Synopsis
+Synopsis
 This paper focuses on solving the waste management problem by building a **computer vision system** that can detect and localize garbage using **CCTV cameras**.  
 
 Instead of relying on manual monitoring or costly sensors, the authors propose an **end-to-end deep learning solution** that works with existing CCTV footage.  
 
-### Key Details:
+Key Details:
 - **Model Used:** VGG-16 (trained on COCO subset + CCTV footage)  
 - **Goal:** Classify images and estimate garbage levels in different areas  
 - **Preprocessing Steps:**  
@@ -63,24 +61,20 @@ Instead of relying on manual monitoring or costly sensors, the authors propose a
 - **Performance:** Achieved ~97.8% mean average precision (mAP)  
 - **Deployment:** Predictions stored in an SQLite database, linked to an Android mobile app  
 
----
-
-## Use in Project
+Use in Project
 This paper demonstrates how **VGG-16 can be adapted** for real-world garbage detection.  
 
-### Relevant to My Project:
+Relevant to My Project:
 - **Preprocessing:** Techniques like Gaussian blur and adaptive thresholding are useful since blind users’ phone cameras often capture **noisy or low-quality images**.  
 - **Deployment Insight:** The integration with an **Android mobile app** provides a model for creating a **user-friendly interface**.  
 
-### Adaptation for Accessibility:
+Adaptation for Accessibility:
 - Instead of alerting city workers, the app would:  
   - **Classify waste items** through a phone camera  
   - Provide **audio/haptic feedback** for blind or visually impaired users  
 - Waste can be grouped into **recyclable** and **non-recyclable** categories.  
 
----
-
-## Citation
+Citation
 Patel, S. G. M., & Suraj, K. C. *A Novel CNN-Based Approach for Intelligent Garbage Detection and Localization*. IEEE Xplore.
 
 
