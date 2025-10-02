@@ -43,9 +43,8 @@ Even if we upgrade to YOLOv8 or beyond, several core ideas from this paper remai
 - **Title:** A Novel CNN-Based Approach for Intelligent Garbage Detection and Localization  
 - **URL:** [IEEE Xplore – A Novel CNN-Based Approach for Intelligent Garbage Detection and Localization](https://ieeexplore.ieee.org/document/10074536)
 
-Synopsis
+Synopsis :
 This paper focuses on solving the waste management problem by building a **computer vision system** that can detect and localize garbage using **CCTV cameras**.  
-
 Instead of relying on manual monitoring or costly sensors, the authors propose an **end-to-end deep learning solution** that works with existing CCTV footage.  
 
 Key Details:
@@ -61,7 +60,7 @@ Key Details:
 - **Performance:** Achieved ~97.8% mean average precision (mAP)  
 - **Deployment:** Predictions stored in an SQLite database, linked to an Android mobile app  
 
-Use in Project
+Use in Project:
 This paper demonstrates how **VGG-16 can be adapted** for real-world garbage detection.  
 
 Relevant to My Project:
@@ -74,7 +73,7 @@ Adaptation for Accessibility:
   - Provide **audio/haptic feedback** for blind or visually impaired users  
 - Waste can be grouped into **recyclable** and **non-recyclable** categories.  
 
-Citation
+Citation:
 Patel, S. G. M., & Suraj, K. C. *A Novel CNN-Based Approach for Intelligent Garbage Detection and Localization*. IEEE Xplore.
 
 
