@@ -14,4 +14,26 @@ The paper presents a comprehensive approach to automated waste classification us
 For our project, we can adapt their improved VGG19-based classifier into a mobile app. Blind users could scan waste items using their phone camera, and the app would provide audio feedback about the type of waste. Since the model separates recyclable from non-recyclable materials, we can extend it to suggest creative reuse ideas for items like paper, plastic, or glass.
 
 
+***
+
+2. Author and Title :
+   * Author: Lei Yu, Guangyao Pan, Mengning Li
+   * Title: Garbage Detection Algorithm Based on Deep Learning
+   * IEEE explore: https://ieeexplore.ieee.org/document/9586894
+
+* What the Paper Does:
+This paper presents an intelligent garbage detection algorithm aimed at improving both speed and accuracy in waste classification tasks. The authors constructed a dataset of common garbage categories such as plastic bottles, cartons, paper cups, cans, batteries, and masks. To overcome the problems of missing or incorrect annotations in datasets, they used YOLOv4 with a self-learning strategy that refines labels over time. They also integrated a fast Non-Maximum Suppression (NMS) method to speed up detection. The model achieved high performance, with a mean Average Precision (mAP) of 95.36% and a real-time detection speed of 25 milliseconds per image
+
+* Synopsis of the Work:
+The study highlights the challenge of growing urban waste and the need for automated classification for recycling. Traditional approaches, such as SVMs or R-CNN-based models, showed lower accuracy and slower speed. In contrast, the proposed method combines YOLOv4, dataset self-learning, and fast NMS to handle irregular shapes, multiple garbage items, and occlusions in real-world scenarios. Extensive experiments compared the approach with Faster R-CNN and YOLOv3, showing superior performance in both precision and detection time. The outcome suggests that deep learning can play a major role in efficient, scalable garbage sorting and detection
+
+* Architecture and Algorithm Used:
+The detection model is built on YOLOv4, which treats detection as a regression problem, allowing end-to-end prediction at high speed. The backbone included convolutional layers, Mish and Leaky ReLU activations, and DropBlock regularization. Input images were resized to 576×576 pixels for optimal trade-off between speed and detail. The self-learning strategy updated the dataset iteratively, reducing manual annotation errors and improving detection accuracy. The fast NMS algorithm further reduced latency by filtering boxes in parallel instead of sequentially, ensuring real-time responsiveness even with multiple objects in view
+
+* How We Can Use It in Our Project:
+For our mobile app designed to help users identify waste, this paper’s methods can be adapted even if we move to newer YOLO versions like YOLOv8. The detection model can identify items and provide audio feedback in real time, guiding the user to separate recyclables from non-recyclables. By using techniques like dataset self-learning, we can minimize the need for extensive manual labeling, while fast NMS ensures low-latency detection suitable for mobile environments. Augmentations such as low-light and occlusion handling can make the app practical in everyday conditions. This enables our project to deliver accurate, accessible, and fast waste classification for blind users.
+
+* Summary of What Can Be Kept from the Paper:
+Even if we upgrade to YOLOv8 or beyond, several core ideas from this paper remain valuable. The self-learning strategy can continually improve dataset quality and reduce labeling effort. Data augmentation (noise, brightness shifts, rotations) helps models generalize to real-world conditions. Balanced input image sizing ensures speed and accuracy trade-offs, while fast or optimized NMS keeps predictions responsive. Lastly, an emphasis on small object detection ensures that items like caps, batteries, or wrappers are not missed. These transferable strategies can strengthen any YOLO-based waste detection system, making them highly applicable to your “waste sorter for the blind” project.
+
 
