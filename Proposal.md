@@ -36,9 +36,9 @@ For our mobile app designed to help users identify waste, this paper’s methods
 * Summary of What Can Be Kept from the Paper:
 Even if we upgrade to YOLOv8 or beyond, several core ideas from this paper remain valuable. The self-learning strategy can continually improve dataset quality and reduce labeling effort. Data augmentation (noise, brightness shifts, rotations) helps models generalize to real-world conditions. Balanced input image sizing ensures speed and accuracy trade-offs, while fast or optimized NMS keeps predictions responsive. Lastly, an emphasis on small object detection ensures that items like caps, batteries, or wrappers are not missed. These transferable strategies can strengthen any YOLO-based waste detection system, making them highly applicable to your “waste sorter for the blind” project.
 
-# A Novel CNN-Based Approach for Intelligent Garbage Detection and Localization
+***
 
-## Author and Title
+## 3. Author and Title
 - **Authors:** Sanjana Patel G. M., Suraj K. C.  
 - **Title:** A Novel CNN-Based Approach for Intelligent Garbage Detection and Localization  
 - **URL:** [IEEE Xplore – A Novel CNN-Based Approach for Intelligent Garbage Detection and Localization](https://ieeexplore.ieee.org/document/XXXXXX)
