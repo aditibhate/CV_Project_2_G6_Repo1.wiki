@@ -1,4 +1,3 @@
-## Research Posting:1
 
 1. Author and Title : 
    * Authors: Md Fahim Shahriar, Samira Jahan Shammi, Md Shammir Ahmed, and Muhammad Aminur Rahaman 
