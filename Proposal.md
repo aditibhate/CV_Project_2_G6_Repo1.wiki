@@ -1,3 +1,12 @@
+# Topic : TrashTalk
+An AI waste detector for low vision or blind people.
+
+## Group 6 Members
+Imran Aziz
+Saijyoti Gurulingappa Meti
+Akanksh Ramanagara Vijaykumar
+Aditi Bhate
+
 # Section 1: Goal Statement
 <p align="justify">
 The goal of our project, **TrashTalk: The AI That Talks About Trash**, is to develop an **AI-powered Android application** that can automatically detect, identify, and classify waste items in real time using the phone’s live camera feed.  
