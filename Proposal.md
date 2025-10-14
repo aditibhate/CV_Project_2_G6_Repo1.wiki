@@ -2,9 +2,12 @@
 An AI waste detector for low vision or blind people.
 
 ## Group 6 Members
-Imran Aziz
-Saijyoti Gurulingappa Meti
-Akanksh Ramanagara Vijaykumar
+Imran Aziz 
+
+Saijyoti Gurulingappa Meti 
+
+Akanksh Ramanagara Vijaykumar 
+
 Aditi Bhate
 
 # Section 1: Goal Statement
