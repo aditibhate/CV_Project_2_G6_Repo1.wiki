@@ -194,6 +194,7 @@ Reference Used -  <a href="https://pytorch.org/vision/stable/models/vgg.html">ht
 # Section 4: GUI and FlowChart
 
 [GUI](https://github.com/aditibhate/CV_Project_2_G6_Repo1/wiki/GUI)
+
 [FlowChart](https://github.com/aditibhate/CV_Project_2_G6_Repo1/wiki/FlowChart)
 
 
