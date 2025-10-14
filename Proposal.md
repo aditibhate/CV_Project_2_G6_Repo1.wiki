@@ -144,8 +144,7 @@ The **TrashTalk** system provides multiple outputs — **visual**, **audio**, **
 # Section 3: Algorithms 
 
 1. YOLOv8 - You Only Look Once
-<p align="justify">
-We will use the YOLOv8 (You Only Look Once) object detection algorithm to automatically detect and locate waste items such as plastic bottles, paper cups, cans, glass containers, and other trash captured through the phone’s camera. YOLOv8 is a fast and accurate real-time object detection model that works efficiently on mobile devices. It processes the entire image in a single pass, predicting bounding boxes and class labels for multiple objects at once. For example, if an image contains a plastic bottle and a paper cup, the model will display bounding boxes labeled “Plastic Bottle – 0.95” and “Paper Cup – 0.90,” showing their detection accuracy.</p>
+<p align="justify">We will use the YOLOv8 (You Only Look Once) object detection algorithm to automatically detect and locate waste items such as plastic bottles, paper cups, cans, glass containers, and other trash captured through the phone’s camera. YOLOv8 is a fast and accurate real-time object detection model that works efficiently on mobile devices. It processes the entire image in a single pass, predicting bounding boxes and class labels for multiple objects at once. For example, if an image contains a plastic bottle and a paper cup, the model will display bounding boxes labeled “Plastic Bottle – 0.95” and “Paper Cup – 0.90,” showing their detection accuracy.</p>
 
 
 <p align="center">
@@ -156,11 +155,8 @@ We will use the YOLOv8 (You Only Look Once) object detection algorithm to automa
 </p>
 
 
-<p align="justify">
-
-To prepare the input for detection, the image captured by the user will be resized and normalized to help the model analyze it effectively. The YOLOv8 network has three main parts: the backbone, which extracts visual features from the image; the neck, which combines features from different layers; and the head, which predicts bounding boxes, confidence scores, and object labels. This single-shot detection structure makes YOLOv8 suitable for fast, real-time applications on Android.</p>
-<p align="justify">
-For training, we will use the TACO (Trash Annotations in Context) dataset. TACO is an open-source dataset specifically designed for waste detection and classification tasks. It contains thousands of real-world images of litter and waste in various conditions, with pixel-level annotations and detailed categories such as plastic, paper, metal, glass, organic, textile, and e-waste. This dataset provides diverse lighting, backgrounds, and weather conditions, helping the model generalize better to real-life scenarios. Using TACO allows us to train the YOLOv8 model with a wide variety of waste types and environmental contexts without manually collecting and labeling data.
+<p align="justify">To prepare the input for detection, the image captured by the user will be resized and normalized to help the model analyze it effectively. The YOLOv8 network has three main parts: the backbone, which extracts visual features from the image; the neck, which combines features from different layers; and the head, which predicts bounding boxes, confidence scores, and object labels. This single-shot detection structure makes YOLOv8 suitable for fast, real-time applications on Android.</p>
+<p align="justify">For training, we will use the TACO (Trash Annotations in Context) dataset. TACO is an open-source dataset specifically designed for waste detection and classification tasks. It contains thousands of real-world images of litter and waste in various conditions, with pixel-level annotations and detailed categories such as plastic, paper, metal, glass, organic, textile, and e-waste. This dataset provides diverse lighting, backgrounds, and weather conditions, helping the model generalize better to real-life scenarios. Using TACO allows us to train the YOLOv8 model with a wide variety of waste types and environmental contexts without manually collecting and labeling data.
 </p>
 
 <p align="center">
@@ -171,21 +167,13 @@ For training, we will use the TACO (Trash Annotations in Context) dataset. TACO 
 </p>
 
 
-<p align="justify">
-
-We will train the YOLOv8 model in Google Colab using the “nano” version (yolov8n.pt), which is optimized for mobile devices. The model will be trained for around 100 epochs with data augmentation techniques such as image flipping, rotation, and brightness adjustments to improve robustness. During training, YOLO learns to detect the position and class of each waste item, outputting bounding boxes with confidence scores and category labels.</p>
-<p align="justify">
-When the trained model is deployed in the app, it will process each captured frame in real time and identify all visible waste items. The output will consist of bounding boxes, labels, and confidence scores for each detected object. Each final bounding box will then be used to crop the detected object, which will later be passed to the classification module.</p>
-<p align="justify">
-
-The trained YOLOv8 model will be converted into a TensorFlow Lite (.tflite) format for integration into our Android app. For accessibility, the app will use the Text-to-Speech (TTS) engine to read out the detected item aloud, for example: “Plastic bottle detected, recyclable.”</p>
-<p align="justify">
-
-We selected YOLOv8 because it provides high accuracy and real-time speed (around 20–30 frames per second) while being lightweight enough for mobile devices. It can detect multiple waste objects in a single frame and performs well under varied lighting or background conditions, which is essential for blind or low-vision users who may capture images in different environments. By using the TACO dataset, we ensure the model learns from real world waste scenarios, improving both accuracy and general usability. 
+<p align="justify">We will train the YOLOv8 model in Google Colab using the “nano” version (yolov8n.pt), which is optimized for mobile devices. The model will be trained for around 100 epochs with data augmentation techniques such as image flipping, rotation, and brightness adjustments to improve robustness. During training, YOLO learns to detect the position and class of each waste item, outputting bounding boxes with confidence scores and category labels.</p>
+<p align="justify">When the trained model is deployed in the app, it will process each captured frame in real time and identify all visible waste items. The output will consist of bounding boxes, labels, and confidence scores for each detected object. Each final bounding box will then be used to crop the detected object, which will later be passed to the classification module.</p>
+<p align="justify">The trained YOLOv8 model will be converted into a TensorFlow Lite (.tflite) format for integration into our Android app. For accessibility, the app will use the Text-to-Speech (TTS) engine to read out the detected item aloud, for example: “Plastic bottle detected, recyclable.”</p>
+<p align="justify">We selected YOLOv8 because it provides high accuracy and real-time speed (around 20–30 frames per second) while being lightweight enough for mobile devices. It can detect multiple waste objects in a single frame and performs well under varied lighting or background conditions, which is essential for blind or low-vision users who may capture images in different environments. By using the TACO dataset, we ensure the model learns from real world waste scenarios, improving both accuracy and general usability. 
 </p>
 
-<p align="justify">
-Reference Used - M. F. Shahriar, S. Jahan Shammi, M. S. Ahmed and M. Aminur Rahaman, "Computer Vision Based Waste Classification and Management System," 2024 IEEE International Conference on Computing, Applications and Systems (COMPAS), Cox's Bazar, Bangladesh, 2024, pp. 1-6, doi: 10.1109/COMPAS60761.2024.10797178.
+<p align="justify">Reference Used - M. F. Shahriar, S. Jahan Shammi, M. S. Ahmed and M. Aminur Rahaman, "Computer Vision Based Waste Classification and Management System," 2024 IEEE International Conference on Computing, Applications and Systems (COMPAS), Cox's Bazar, Bangladesh, 2024, pp. 1-6, doi: 10.1109/COMPAS60761.2024.10797178.
 </p>
 
 2. VGG19 – Visual Geometry Group Network
