@@ -155,6 +155,8 @@ We will use the YOLOv8 (You Only Look Once) object detection algorithm to automa
   <em>Figure 3: Waste detection process in the TrashTalk app using YOLOv8</em>
 </p>
 
+Reference Used - M. F. Shahriar, S. Jahan Shammi, M. S. Ahmed and M. Aminur Rahaman, "Computer Vision Based Waste Classification and Management System," 2024 IEEE International Conference on Computing, Applications and Systems (COMPAS), Cox's Bazar, Bangladesh, 2024, pp. 1-6, doi: 10.1109/COMPAS60761.2024.10797178.
+
 
 <p align="justify">
 
