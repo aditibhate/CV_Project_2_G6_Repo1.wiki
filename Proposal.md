@@ -1,5 +1,5 @@
 # Topic : TrashTalk
-An AI waste detector for low vision or blind people.
+An AI waste detector app for low vision or blind people.
 
 ## Group 6 Members
 Imran Aziz 
@@ -12,13 +12,13 @@ Aditi Bhate
 
 # Section 1: Goal Statement
 <p align="justify">
-The goal of our project, **TrashTalk: The AI That Talks About Trash**, is to develop an **AI-powered Android application** that can automatically detect, identify, and classify waste items in real time using the phone’s live camera feed.  
+The goal of our project, TrashTalk: The AI That Talks About Trash, is to develop an AI-powered Android application that can automatically detect, identify, and classify waste items in real time using the phone’s live camera feed.  
 
-The app is designed especially for **blind and low-vision users**, allowing them to point their phone toward any waste item and instantly hear what type of material it is — for example, **plastic, metal, paper, glass, or organic**.  
+The app is designed especially for blind and low-vision users, allowing them to point their phone toward any waste item and instantly hear what type of material it is — for example, plastic, metal, paper, glass, or organic.  
 
-**TrashTalk** will also provide **audio feedback** describing whether an item is recyclable or non-recyclable, and offer creative **“Best Out of Waste”** ideas to encourage reusing materials instead of discarding them.  
+TrashTalk will also provide audio feedback describing whether an item is recyclable or non-recyclable, and offer creative “Best Out of Waste” ideas to encourage reusing materials instead of discarding them.  
 
-The app will combine **YOLOv8** for live object detection and **VGG19** for detailed waste classification, using the **TACO (Trash Annotations in Context)** dataset for training. </p> 
+The app will combine YOLOv8 for live object detection and VGG19 for detailed waste classification, using the TACO (Trash Annotations in Context) dataset for training. And will be using Gemini for suggesting creative ideas for recycling waste. </p> 
 
 ---
 
