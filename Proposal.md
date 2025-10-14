@@ -155,8 +155,6 @@ We will use the YOLOv8 (You Only Look Once) object detection algorithm to automa
   <em>Figure 3: Waste detection process in the TrashTalk app using YOLOv8</em>
 </p>
 
-Reference Used - M. F. Shahriar, S. Jahan Shammi, M. S. Ahmed and M. Aminur Rahaman, "Computer Vision Based Waste Classification and Management System," 2024 IEEE International Conference on Computing, Applications and Systems (COMPAS), Cox's Bazar, Bangladesh, 2024, pp. 1-6, doi: 10.1109/COMPAS60761.2024.10797178.
-
 
 <p align="justify">
 
@@ -183,6 +181,9 @@ The trained YOLOv8 model will be converted into a TensorFlow Lite (.tflite) form
 
 We selected YOLOv8 because it provides high accuracy and real-time speed (around 20–30 frames per second) while being lightweight enough for mobile devices. It can detect multiple waste objects in a single frame and performs well under varied lighting or background conditions, which is essential for blind or low-vision users who may capture images in different environments. By using the TACO dataset, we ensure the model learns from real world waste scenarios, improving both accuracy and general usability. 
 </p>
+
+
+Reference Used - M. F. Shahriar, S. Jahan Shammi, M. S. Ahmed and M. Aminur Rahaman, "Computer Vision Based Waste Classification and Management System," 2024 IEEE International Conference on Computing, Applications and Systems (COMPAS), Cox's Bazar, Bangladesh, 2024, pp. 1-6, doi: 10.1109/COMPAS60761.2024.10797178.
 
 2. VGG16 – Visual Geometry Group Network
 
