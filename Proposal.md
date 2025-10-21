@@ -18,7 +18,7 @@ The app is designed especially for blind and low-vision users, allowing them to 
 
 TrashTalk will also provide audio feedback describing whether an item is recyclable or non-recyclable, and offer creative “Best Out of Waste” ideas to encourage reusing materials instead of discarding them.  
 
-The app will combine YOLOv8 for live object detection and VGG19 for detailed waste classification, using the TACO (Trash Annotations in Context) dataset for training. And will be using Gemini for suggesting creative ideas for recycling waste. </p> 
+The app will combine YOLOv8 for live object detection and Gemini for detailed waste classification, using the TACO (Trash Annotations in Context) dataset for training. We will also be using Gemini to suggest creative ideas for recycling waste. </p> 
 
 ---
 
@@ -53,7 +53,7 @@ The **TrashTalk** app takes multiple types of inputs from both the user and the 
 
 
 ## d. Classification Input (Cropped Image)
-- The **cropped region** of the image (region of interest from YOLO) is passed to the **VGG19** model for **material classification** (e.g., plastic, glass, paper).  
+- The **cropped region** of the image (region of interest from YOLO) is passed to the **Gemini** for **material classification** (e.g., plastic, glass, paper).  
 - This helps refine the detected object type and confirm **recyclability**.  
 
 
@@ -95,7 +95,7 @@ The **TrashTalk** system provides multiple outputs — **visual**, **audio**, **
 
 
 ## c. Classification Output
-- The **VGG19** classifier outputs the **waste category** and **confidence level**, confirming the type of material (e.g., paper, metal, glass).  
+- The Gemini outputs the **waste category**, confirming the type of material (e.g., paper, metal, glass).  
 - The classification result is briefly displayed on-screen and also used for generating **“Best Out of Waste”** suggestions.
 
 
@@ -146,9 +146,8 @@ The **TrashTalk** system provides multiple outputs — **visual**, **audio**, **
 1. YOLOv8 - You Only Look Once
 <p align="justify">We will use the YOLOv8 (You Only Look Once) object detection algorithm to automatically detect and locate waste items such as plastic bottles, paper cups, cans, glass containers, and other trash captured through the phone’s camera. YOLOv8 is a fast and accurate real-time object detection model that works efficiently on mobile devices. It processes the entire image in a single pass, predicting bounding boxes and class labels for multiple objects at once. For example, if an image contains a plastic bottle and a paper cup, the model will display bounding boxes labeled “Plastic Bottle – 0.95” and “Paper Cup – 0.90,” showing their detection accuracy.</p>
 
-
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/230cfca9-b461-47dd-9d60-e04520717060" 
+  <img src="https://github.com/user-attachments/assets/d096a829-5ff2-4a33-9e20-f449372c85f4" 
        width="40%" 
        alt="TrashTalk Waste Detection Screenshot"><br>
   <em>Figure 3: Waste detection process in the TrashTalk app using YOLOv8</em>
