@@ -143,7 +143,7 @@ The **TrashTalk** system provides multiple outputs — **visual**, **audio**, **
 
 # Section 3: Algorithms 
 
-1. YOLOv8 - You Only Look Once
+YOLOv8 - You Only Look Once
 <p align="justify">We will use the YOLOv8 (You Only Look Once) object detection algorithm to automatically detect and locate waste items such as plastic bottles, paper cups, cans, glass containers, and other trash captured through the phone’s camera. YOLOv8 is a fast and accurate real-time object detection model that works efficiently on mobile devices. It processes the entire image in a single pass, predicting bounding boxes and class labels for multiple objects at once. For example, if an image contains a plastic bottle and a paper cup, the model will display bounding boxes labeled “Plastic Bottle – 0.95” and “Paper Cup – 0.90,” showing their detection accuracy.</p>
 
 <p align="center">
@@ -175,11 +175,50 @@ The **TrashTalk** system provides multiple outputs — **visual**, **audio**, **
 <p align="justify">Reference Used - M. F. Shahriar, S. Jahan Shammi, M. S. Ahmed and M. Aminur Rahaman, "Computer Vision Based Waste Classification and Management System," 2024 IEEE International Conference on Computing, Applications and Systems (COMPAS), Cox's Bazar, Bangladesh, 2024, pp. 1-6, doi: 10.1109/COMPAS60761.2024.10797178.
 </p>
 
-2. VGG19 – Visual Geometry Group Network
+# Section : Use of Gemini
 
-<p align="justify"> In this project, the VGG19 network will be trained on a custom dataset containing different categories, including paper, plastic, various types of glass, metal, biological waste, clothes, shoes, batteries, and general trash. The dataset will be generated from cropped images of waste created from YOLO. The purpose of this module is to classify cropped images of waste items into these predefined categories, allowing the system to support more accurate sorting for recycling, composting, and disposal. The dataset provides a diverse collection of real-world images, enabling the VGG19 network to learn robust visual representations of objects under different lighting conditions, orientations, and backgrounds. This diversity ensures that the model generalizes well to practical environments where waste items may appear in varying shapes, positions, or lighting.
- </p> <p align="justify"> The VGG19 architecture, developed by the Visual Geometry Group at the University of Oxford, is a deep convolutional neural network known for its simplicity and uniform design. Unlike earlier models such as AlexNet or more complex ones like ResNet, VGG19 uses a straightforward approach — stacking multiple small 3×3 convolutional filters across its layers. This strategy enables the network to capture intricate hierarchical features, starting from simple edges and textures in early layers to complex object patterns in deeper layers. Max-pooling layers are inserted between groups of convolutional layers to gradually reduce spatial resolution while expanding the receptive field, allowing the network to learn spatial hierarchies efficiently. The final fully connected layers at the end of the architecture integrate the learned feature maps to make high-level classification decisions. </p> <p align="justify"> In the proposed waste detection pipeline, the YOLOv8 model will first detect and localize waste items within an image by generating bounding boxes for each object. These cropped regions will then be passed to the VGG19 network for fine-grained category classification. This two-stage pipeline takes advantage of both models — YOLOv8’s ability to rapidly identify object locations and VGG19’s capacity to extract detailed features for precise categorization. As a result, the system can process images containing multiple waste objects and accurately classify each one into its corresponding type, improving sorting efficiency and reliability compared to using YOLO alone.
- </p>  <p align="justify"> The VGG19 training process will use cropped images of waste detected by YOLO, resized and normalized to the network’s expected input size (typically 224×224 pixels). The model will be trained using a cross-entropy loss function, optimizing its final classification layer to predict one of the 3 waste categories for each input image. The implementation will use TensorFlow’s Keras application tf.keras.applications.VGG19 as the base model, with the last fully connected layer modified to output 3 category logits. During training, the early convolutional layers will learn general image features such as edges and textures, while deeper layers will learn object-specific visual patterns, allowing the network to distinguish between similar materials like glass and plastic. This hierarchical learning enables the VGG19 network to contribute high accuracy and detailed recognition to the overall waste classification system. </p> <p align="justify"> The trained VGG19 model will play a key role in the final waste recognition pipeline by providing category-level predictions for each detected waste item. Together with YOLOv8, it forms a robust two-stage system that enhances detection precision and classification performance. More information about using and customizing the VGG19 model in TensorFlow can be found in the official documentation: <a>https://www.tensorflow.org/api_docs/python/tf/keras/applications/VGG19</a>
+Once YOLOv8 detects objects in an image, each detected item (bounding box) is processed further using the Gemini API for classification and reasoning.
+Gemini, being a multimodal large language model, can understand both visual (image) and textual (context or labels) inputs, making it suitable for intelligent waste categorization and idea generation.
+
+### Input to Gemini
+
+> For each detected waste item:
+
+> The cropped image patch corresponding to the bounding box is extracted from the main frame.
+
+> Along with the image, a text prompt is formulated and sent to Gemini, for example:
+
+> “Classify this object into one of the following categories: Plastic, Paper, Metal, Glass, or Organic. If it is recyclable, suggest 2–3 creative ‘Best Out of Waste’ ideas for reusing it.”
+
+The system can also send metadata like detection confidence or previous category history to help Gemini maintain consistency across frames.
+
+### Processing by Gemini
+
+Gemini analyzes the visual content of the cropped image while understanding the textual instruction in the prompt.
+
+> It identifies the material type (e.g., plastic, paper, etc.) based on visual features such as texture, color, and shape.
+
+> It determines recyclability by reasoning over the item’s material type and context.
+
+> If recyclable, Gemini uses its creative reasoning capabilities to generate “Best Out of Waste” ideas, such as:
+
+> “Use the plastic bottle as a plant pot or pen holder.”
+
+> “Reuse the glass jar as a spice container.”
+
+> “Create art from metal can lids.”
+
+### Output Returned by Gemini
+
+Gemini returns a structured response containing:
+
+> Material Classification: One of five predefined categories — Plastic, Paper, Metal, Glass, or Organic.
+
+> Recyclability Indicator: Boolean value (Yes/No) or descriptive tag (e.g., “Recyclable”, “Non-recyclable”).
+
+> Reuse Ideas: A list of one to three creative reuse or upcycling suggestions in natural language text.
+
+> Confidence Score: Indicates Gemini’s certainty in classification, which can help filter or prioritize outputs.
 
 
 # Section 4: GUI and FlowChart
