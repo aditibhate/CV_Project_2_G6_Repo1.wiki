@@ -141,30 +141,96 @@ For our project, this is very useful because trash doesn’t have a fixed shape 
 ***
 
 
-### 4. Training Methodology
+### 4.YOLO Fine-Tuning for Waste Detection
 
-<p align="justify"> Training the YOLOv8 model for waste detection involves optimizing several interconnected components to ensure accurate bounding box placement, correct waste classification, and reliable detection in diverse real-world environments. The training process focuses on minimizing multiple loss functions, tuning critical hyperparameters, and applying strategies that help the model generalize well while avoiding overfitting. These methods collectively improve the model’s ability to detect different types of waste, even in challenging backgrounds or lighting conditions. </p>
+<p align="justify"> Fine-tuning YOLO involves training a pre-trained YOLOv8 model on a new, domain-specific dataset—in this case, the MultiTrash dataset—to adapt the model to a specific waste detection task. Instead of training from scratch, which requires large datasets and extensive computational resources, fine-tuning leverages the rich visual knowledge already learned from YOLOv8’s pretrained weights. This approach significantly speeds up training, improves performance, and makes the model more robust when dealing with the unique shapes, textures, and variations found in real-world trash images. </p>
 
-#### 4.1 Loss Components
+#### 4.1 Why Fine-Tune YOLO Instead of Training From Scratch?
 
-<p align="justify"> YOLOv8 uses a combination of loss functions to evaluate how well the model learns during training. Each component focuses on a different part of the detection task. The final training loss is a weighted sum of all three components described below: </p>
+<p align="justify"> YOLOv8 models are pre-trained on large datasets such as COCO, which contain millions of diverse images. These models already understand general visual patterns—edges, shapes, textures, objects, and real-world contexts. When fine-tuning, the model retains this general visual knowledge but learns how to detect and classify waste items specifically. </p>
 
-• Bounding Box Loss (CIoU/DIoU)
-<p align="justify"> This loss measures how accurately the predicted bounding boxes match the ground-truth boxes. It considers not only the overlap between boxes but also the distance between their centers and their aspect ratios. This helps the model tightly and correctly enclose waste items such as bottles, cans, or cardboard pieces. </p>
-• Objectness Loss
-<p align="justify"> Objectness loss determines whether a region of the image actually contains an object or just background. By reducing this loss during training, the model becomes better at ignoring irrelevant areas (e.g., ground, leaves, shadows) and focusing only on real waste items. </p>
-• Classification Loss (Binary Cross-Entropy)
-<p align="justify"> Once an object is found, the model must identify which type of waste it is. Classification loss measures how accurately the model labels each detected object into categories such as plastic, paper, metal, or glass. Lower classification loss means better recognition of different waste materials. </p>
+* Benefits of Fine-Tuning:
 
-#### 4.2 Training Strategy
-<p align="justify"> YOLOv8 training is designed to be efficient and adaptable to various hardware setups. Several optimization techniques and hyperparameters help the model converge faster and perform better across multiple waste categories. Below are the main strategies used in our training pipeline: </p>
-• Batch Size (8–32)
-<p align="justify"> The batch size defines how many images are processed in each training step. Larger batch sizes improve stability but require more GPU memory, while smaller sizes work better on limited hardware such as Colab GPUs. </p>
-• Learning Rate Scheduling (Warmup + Cosine Decay)
-<p align="justify"> The training begins with a warmup period where the learning rate slowly increases to prevent sudden gradient spikes. After warmup, a cosine decay schedule gradually lowers the learning rate to help the model fine-tune its weights smoothly. </p>
-• Optimizer (AdamW or SGD)
-<p align="justify"> AdamW provides faster convergence and works well with complex datasets, while SGD offers strong generalization. Either optimizer can be used depending on the hardware and desired training behavior. </p>
-• Early Stopping
-<p align="justify"> Training automatically stops when performance stops improving, preventing overfitting and saving unnecessary training time. </p>
-• Mixed-Precision Training (FP16)
-<p align="justify"> Using half-precision speeds up training and reduces memory usage without sacrificing model accuracy. This is especially useful on GPUs with limited VRAM. </p>
+> Faster training compared to training from scratch
+
+> Requires fewer dataset images
+
+> Produces higher accuracy with limited data
+
+> Allows model to adapt to specialized waste categories
+
+> Reduces risk of overfitting on small datasets
+
+<p align="justify"> This makes fine-tuning ideal for tasks like environmental waste detection, where datasets may be smaller and object appearances vary greatly. </p>
+
+#### 4.2 What Happens During Fine-Tuning?
+
+<p align="justify"> During fine-tuning, YOLOv8 updates only a portion of its internal weights to learn the features associated with waste objects. The early layers of the model already recognize basic visual features (lines, textures, shapes), so these are usually kept unchanged. The later layers—responsible for detecting and classifying objects—are gradually adapted to recognize specific waste categories such as plastic bottles, cans, cardboard, or glass. </p>
+
+* Key Adaptations During Fine-Tuning:
+
+> The model learns new patterns for identifying trash items in cluttered environments
+
+> Bounding box prediction improves for irregularly shaped objects
+
+> Classification layers learn multi-class waste categories
+
+> Objectness confidence becomes more sensitive to waste items and less to background clutter
+
+<p align="justify"> In simple terms, fine-tuning teaches YOLO how trash looks, where trash commonly appears, and how to distinguish between different waste materials. </p>
+
+#### 4.3 Freezing and Unfreezing Layers
+
+<p align="justify"> Fine-tuning often involves “freezing” certain layers of the model so that the training process only updates the parts that matter most for your task. For example, the backbone may be frozen while the neck and head are trained more aggressively. After initial training, the frozen layers can be “unfrozen” to further improve performance. </p>
+
+* Common Fine-Tuning Approach:
+
+> Freeze backbone (train only detection head)
+
+> Train for several epochs to learn waste categories
+
+> Unfreeze all layers
+
+> Train again with a lower learning rate to refine entire model
+
+<p align="justify"> This two-stage process speeds up training and reduces overfitting while still allowing the entire network to adapt to the waste detection dataset. </p>
+
+4.4 Hyperparameter Adjustments During Fine-Tuning
+
+<p align="justify"> Fine-tuning typically uses modified hyperparameters that help the model adjust smoothly to the new task. Lower learning rates prevent overwriting the pretrained knowledge too quickly, while techniques such as data augmentation and cosine learning rate decay ensure gradual, stable learning. </p>
+
+* Typical Fine-Tuning Hyperparameters:
+
+> Learning rate: lower than default (e.g., 0.001 → 0.0001)
+
+> Epochs: 50–150 depending on dataset size
+
+> Batch size: 8–32
+
+> Strong data augmentation to increase dataset variability
+
+> Early stopping to prevent overfitting
+
+> Mixed precision (FP16) for faster training
+
+#### 4.5 Fine-Tuning in the Context of Our Waste Detection Project
+
+<p align="justify"> For our waste detection model, fine-tuning allowed YOLOv8 to learn the unique characteristics of different waste types using the MultiTrash dataset. Since trash items do not have consistent shapes or sizes, fine-tuning helped the model become more adaptable to irregular forms such as crumpled cans, folded cardboard, torn paper, or transparent plastic bags. The model also learned how waste commonly appears in cluttered or outdoor scenes, improving detection accuracy across diverse environmental conditions. </p>
+
+* Fine-Tuning Benefits for Our Project:
+
+> Improved detection of small items (e.g., bottle caps, cigarette butts)
+
+> Better classification of complex waste materials
+
+> Higher accuracy when objects are partially hidden or overlapped
+
+> Strong generalization from limited dataset size
+
+> Robust performance in real-time Android deployment
+
+#### 4.6 Final Outcomes of Fine-Tuning
+<p align="justify"> Fine-tuning led to significantly improved detection quality on the MultiTrash dataset. The model demonstrated high mAP scores, low loss values, and stable training behavior. More importantly, it performed consistently across various real-world scenarios, making it reliable for practical use in mobile waste detection applications. The fine-tuned YOLOv8 model is therefore well-optimized for detecting, localizing, and classifying waste items directly on Android devices in real time. </p>
+
+<img width="1470" height="952" alt="Screenshot 2025-11-26 at 20 51 54" src="https://github.com/user-attachments/assets/2301925f-3cfa-4a48-84e7-87ce3472b482" />
+
