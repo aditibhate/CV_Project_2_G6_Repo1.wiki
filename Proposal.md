@@ -146,25 +146,31 @@ The **TrashTalk** system provides multiple outputs — **visual**, **audio**, **
 YOLOv8 - You Only Look Once
 <p align="justify">We will use the YOLOv8 (You Only Look Once) object detection algorithm to automatically detect and locate waste items such as plastic bottles, paper cups, cans, glass containers, and other trash captured through the phone’s camera. YOLOv8 is a fast and accurate real-time object detection model that works efficiently on mobile devices. It processes the entire image in a single pass, predicting bounding boxes and class labels for multiple objects at once. For example, if an image contains a plastic bottle and a paper cup, the model will display bounding boxes labeled “Plastic Bottle – 0.95” and “Paper Cup – 0.90,” showing their detection accuracy.</p>
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/d096a829-5ff2-4a33-9e20-f449372c85f4" 
-       width="40%" 
-       alt="TrashTalk Waste Detection Screenshot"><br>
-  <em>Figure 3: Waste detection process in the TrashTalk app using YOLOv8</em>
-</p>
-
-
-<p align="justify">To prepare the input for detection, the image captured by the user will be resized and normalized to help the model analyze it effectively. The YOLOv8 network has three main parts: the backbone, which extracts visual features from the image; the neck, which combines features from different layers; and the head, which predicts bounding boxes, confidence scores, and object labels. This single-shot detection structure makes YOLOv8 suitable for fast, real-time applications on Android.</p>
-<p align="justify">For training, we will use the TACO (Trash Annotations in Context) dataset. TACO is an open-source dataset specifically designed for waste detection and classification tasks. It contains thousands of real-world images of litter and waste in various conditions, with pixel-level annotations and detailed categories such as plastic, paper, metal, glass, organic, textile, and e-waste. This dataset provides diverse lighting, backgrounds, and weather conditions, helping the model generalize better to real-life scenarios. Using TACO allows us to train the YOLOv8 model with a wide variety of waste types and environmental contexts without manually collecting and labeling data.
-</p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/6f702296-f0d9-47e8-a921-a26389affa93" 
-       width="45%" 
-       alt="TACO Annotated Dataset Screenshot"><br>
-  <em>Figure 4: Annotated images from the TACO (Trash Annotations in Context) dataset used for training the TrashTalk detection model.</em>
+  <img 
+    src="https://github.com/user-attachments/assets/e003d12e-35e3-48ae-85e2-d7a5ec0ab2c8"
+    width="45%"
+    alt="MultiTrash Annotated Dataset Screenshot."
+  >
+  <br>
+  <em>Figure 3: Waste detection process in the TrashTalk app using YOLOv8.</em>
 </p>
 
+
+
+
+<p align="justify"> To prepare the input for detection, the image captured by the user is first resized and normalized to ensure consistent processing and efficient feature extraction. The YOLOv8 architecture consists of three major components: the <b>backbone</b>, which extracts hierarchical visual features from the input image; the <b>neck</b>, which fuses multi-scale features to enhance object localization; and the <b>head</b>, which outputs bounding boxes, confidence scores, and class predictions. As a single-shot detector, YOLOv8 achieves high inference speed, making it well-suited for real-time applications on resource-constrained devices such as Android smartphones. </p> <p align="justify"> For training, we utilize the <b>MultiTrash dataset</b> from RoboFlow Universe (<a href="https://universe.roboflow.com/myroboflow/multitrash">link</a>). This dataset is designed for waste and recycling object detection tasks and contains diverse images of litter and waste materials commonly found in real-world environments. The dataset includes multiple waste categories such as plastic, paper, metal, organic, cardboard, and other recyclable or non-recyclable materials. The images cover various lighting conditions, backgrounds, clutter levels, and outdoor environments, enabling the model to generalize effectively to real-life waste-detection scenarios. By leveraging this dataset, we eliminate the need for manual data collection and annotation while ensuring a robust and comprehensive training corpus. </p>
+
+<p align="center">
+  <img 
+    src="https://github.com/user-attachments/assets/3ad4b2a2-28bb-4c42-b94a-6980066f2d44"
+    alt="TrashTalk Waste Detection Screenshot"
+    width="40%"
+  >
+  <br>
+  <em>Figure 4:Annotated images from the dataset used for training on cloud.</em>
+</p>
 
 <p align="justify">We will train the YOLOv8 model in Google Colab using the “nano” version (yolov8n.pt), which is optimized for mobile devices. The model will be trained for around 100 epochs with data augmentation techniques such as image flipping, rotation, and brightness adjustments to improve robustness. During training, YOLO learns to detect the position and class of each waste item, outputting bounding boxes with confidence scores and category labels.</p>
 <p align="justify">When the trained model is deployed in the app, it will process each captured frame in real time and identify all visible waste items. The output will consist of bounding boxes, labels, and confidence scores for each detected object. Each final bounding box will then be used to crop the detected object, which will later be passed to the classification module.</p>
