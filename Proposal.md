@@ -18,14 +18,13 @@ The app is designed for users, allowing them to point their phone toward any was
 
 TrashTalk will display whether an item is recyclable or non-recyclable, and offer creative “Best Out of Waste” ideas to encourage reusing materials instead of discarding them.  
 
-The app will combine YOLOv8 for live object detection and Gemini for detailed waste classification, using the TACO (Trash Annotations in Context) dataset for training. We will also be using Gemini to suggest creative ideas for recycling waste. </p> 
+The app will combine YOLOv8 for live object detection and Gemini for detailed waste classification, using the MultiTrash dataset for training. We will also be using Gemini to suggest creative ideas for recycling waste. </p> 
 
 ---
 
 ## Our Main Objective
 
-- **Enable real-time waste detection and tracking** using the phone’s live camera feed.  
-- **Provide audio feedback** through Text-to-Speech (TTS) for accessibility.  
+- **Enable real-time waste detection and tracking** using the phone’s live camera feed.   
 - **Generate eco-friendly reuse ideas** for each recyclable waste item detected.  
 - **Promote environmental awareness and support independent use** for visually impaired users. 
 
@@ -33,7 +32,7 @@ The app will combine YOLOv8 for live object detection and Gemini for detailed wa
 
 # Inputs
 
-The **TrashTalk** app takes multiple types of inputs from both the user and the system components to enable accurate detection, classification, and audio output.
+The **TrashTalk** app takes multiple types of inputs from both the user and the system components to enable accurate detection, classification, and recycling tips.
 
 
 ## a. Primary Input: Live Camera Feed
@@ -44,7 +43,6 @@ The **TrashTalk** app takes multiple types of inputs from both the user and the 
 
 ## b. Manual Input (Optional)
 - The user can tap a **“Scan”** button to trigger detection or rescan if needed.  
-- **Voice input** or **gesture controls** can optionally trigger scanning for enhanced accessibility.  
 
 
 ## c. Detected Bounding Boxes (Intermediate Input)
@@ -59,7 +57,7 @@ The **TrashTalk** app takes multiple types of inputs from both the user and the 
 
 ## e. API Input (Best Out of Waste Ideas)
 - After successful detection and classification, the app can optionally call the **Gemini API (Vertex AI)** to fetch **3–5 creative reuse ideas** for the detected material type.  
-- These ideas are then delivered through **Text-to-Speech (TTS)** and displayed in **large text** for accessibility.  
+- These ideas are then delivered and displayed in **large text** for accessibility.  
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/a7ae04c1-4abf-4505-8c61-1d30417eb9c3" 
@@ -85,8 +83,7 @@ The **TrashTalk** system provides multiple outputs — **visual**, **audio**, **
 - The user can see the waste object outlined in real time as it is detected.
 
 
-## b. Audio Output (Text-to-Speech)
-- The app uses the Android **Text-to-Speech (TTS)** engine to **announce detection results aloud**.  
+## b. Visual Output  
 - Example outputs:
   - “Paper detected, recyclable.”  
   - “Plastic bottle detected, you can reuse it as a plant pot.”  
@@ -107,13 +104,8 @@ The **TrashTalk** system provides multiple outputs — **visual**, **audio**, **
 - These ideas are also shown as **large, easy-to-read text** on the screen for low-vision users.
 
 
-## e. Haptic Output (Vibration Feedback)
-- The phone **vibrates briefly** to indicate:
-  - Successful detection or scan completion.  
-  - The app is ready for a new scan.  
 
-
-## g. Optional Summary Output
+## e. Optional Summary Output
 - At the end of a scan session, users can **hear or view a summary** of all detected waste items and their suggested reuse ideas.  
 - Example:
   > “You detected 3 items: plastic bottle, paper cup, and metal can.  
@@ -174,7 +166,7 @@ YOLOv8 - You Only Look Once
 
 <p align="justify">We will train the YOLOv8 model in Google Colab using the “nano” version (yolov8n.pt), which is optimized for mobile devices. The model will be trained for around 100 epochs with data augmentation techniques such as image flipping, rotation, and brightness adjustments to improve robustness. During training, YOLO learns to detect the position and class of each waste item, outputting bounding boxes with confidence scores and category labels.</p>
 <p align="justify">When the trained model is deployed in the app, it will process each captured frame in real time and identify all visible waste items. The output will consist of bounding boxes, labels, and confidence scores for each detected object. Each final bounding box will then be used to crop the detected object, which will later be passed to the classification module.</p>
-<p align="justify">The trained YOLOv8 model will be converted into a TensorFlow Lite (.tflite) format for integration into our Android app. For accessibility, the app will use the Text-to-Speech (TTS) engine to read out the detected item aloud, for example: “Plastic bottle detected, recyclable.”</p>
+<p align="justify">The trained YOLOv8 model will be converted into a TensorFlow Lite (.tflite) format for integration into our Android app. For accessibility, the app will show the detected item, for example: “Plastic bottle detected, recyclable.”</p>
 <p align="justify">We selected YOLOv8 because it provides high accuracy and real-time speed (around 20–30 frames per second) while being lightweight enough for mobile devices. It can detect multiple waste objects in a single frame and performs well under varied lighting or background conditions, which is essential for blind or low-vision users who may capture images in different environments. By using the TACO dataset, we ensure the model learns from real world waste scenarios, improving both accuracy and general usability. 
 </p>
 
