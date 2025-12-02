@@ -72,7 +72,7 @@ The **TrashTalk** app takes multiple types of inputs from both the user and the 
 
 # Outputs
 
-The **TrashTalk** system provides multiple outputs — **visual**, **audio**, **textual**, and **haptic** — designed for both **accessibility** and **user engagement**.
+The **TrashTalk** system provides multiple outputs — **visual** and **textual** — designed for **user engagement**.
 
 
 ## a. Visual Output (On-Screen Detection)
@@ -101,7 +101,7 @@ The **TrashTalk** system provides multiple outputs — **visual**, **audio**, **
 - Example outputs:
   - “Plastic bottle detected. You can make a bird feeder or a pen holder.”  
   - “Glass jar detected. You can reuse it as a candle holder.”  
-- These ideas are also shown as **large, easy-to-read text** on the screen for low-vision users.
+- These ideas are also shown as **large, easy-to-read text** on the screen for users.
 
 
 
